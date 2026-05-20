@@ -1,0 +1,19 @@
+{
+  "labeler": "sam",
+  "weights": null,
+  "prompt": "pallet",
+  "confidence": 0.25,
+  "use_mask_bbox": false,
+  "source_images": "/workspace/sample_images",
+  "num_images": 4,
+  "num_detections": 46,
+  "classes": [
+    "pallet",
+    "cart",
+    "box_trailer",
+    "curtain_trailer",
+    "container",
+    "airbag"
+  ],
+  "timestamp": "2026-04-22 13:35:50"
+}

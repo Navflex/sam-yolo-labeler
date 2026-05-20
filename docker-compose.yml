@@ -1,0 +1,26 @@
+services:
+  labeler:
+    build: .
+    user: "1000:1000"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=all
+      - HF_HOME=/home/navflex/.cache/huggingface
+      - HOME=/tmp
+    volumes:
+      - .:/workspace
+      - /home/navflex/DATA2:/home/navflex/DATA2
+      - /home/navflex/Code:/home/navflex/Code
+      - /home/navflex/catkin_ws:/home/navflex/catkin_ws
+      - /home/navflex/.cache/huggingface:/home/navflex/.cache/huggingface
+    working_dir: /workspace
+    entrypoint: bash
+    stdin_open: true
+    tty: true
